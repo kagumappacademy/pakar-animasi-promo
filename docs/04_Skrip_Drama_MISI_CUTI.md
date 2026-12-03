@@ -10,7 +10,7 @@ Video ini **tidak menjual** secara terus. Tiada harga, tiada QR, tiada "daftar s
 
 - Setiap ejen menang dengan **mencipta** sesuatu, dan kuasa mereka ialah kemahiran modul P.A.K.A.R (game, visual, ulangkaji, video, website, slaid). Kemahiran ditunjuk dalam aksi, tidak diterangkan.
 - Haikal, remaja biasa yang tak ada kuasa, menang sebab dia **mula cuba**, bukan sebab dia sudah pakar.
-- Penutup hanya bertanya: ***"Cuti ni, kau nak cipta apa?"*** Harga dan pautan pendaftaran letak di *caption* post.
+- Penutup hanya bertanya: ***"Cuti ni, kau nak cipta apa?"*** Kad penutup hanya ada logo, soalan itu dan tarikh 5–31 Disember 2026. Harga, nombor WhatsApp dan pautan pendaftaran letak di *caption* post.
 
 **Mesej tersirat:** cuti boleh habis dengan skrol, atau dengan mencipta sesuatu.
 
@@ -81,7 +81,7 @@ Rupa ini **tetap** dalam semua babak. Tujuh ejen ikut PNG dalam `02_Watak/`.
 | P21 | 0:22–0:28 | Enam simbol misi berputar di tapak tangan Haikal — alat kawalan game (biru), berus (merah jambu), buku (hijau), butang *play* (oren), tetingkap pelayar (marun), carta slaid (ungu) — lalu bercantum jadi satu sinar empat warna. | **Haikal:** "Cuti ni… aku CIPTA!" | — |
 | P22 | 0:28–0:34 | Sinar menembusi BOSAN; virus pecah jadi jutaan piksel. Remaja terjaga; skrin telefon mereka bertukar jadi game, lukisan dan video. Ejen bangun. | SFX: letupan cahaya, sorakan. | — |
 | P23 | 0:34–0:39 | Matahari terbit. Ibu Haikal berlari menembusi orang ramai dan memeluk Haikal. Skuad berdiri di sekeliling; PIXEL (tanpa visor) tersenyum dan sematkan lencana pada dada Haikal. | **Ibu:** "Haikal…" **PIXEL:** "Selamat datang, Ejen PERINTIS." | — |
-| P24 | 0:39–0:45 | Epilog, pagi cerah. Bilik Haikal yang sama seperti P2, kini terang. Haikal di meja dengan laptop, membina game ringkas; telefon terlungkup di tepi. Dia senyum ke kamera. | VO lembut: "Cuti ni… kau nak cipta apa?" | Logo P.A.K.A.R · CUTI NI, KAU NAK CIPTA APA? · 5–31 DISEMBER 2026 · WhatsApp 012-860 9211 |
+| P24 | 0:39–0:45 | Epilog, pagi cerah. Bilik Haikal yang sama seperti P2, kini terang. Haikal di meja dengan laptop, membina game ringkas; telefon terlungkup di tepi. Dia senyum ke kamera. | VO lembut: "Cuti ni… kau nak cipta apa?" | Logo P.A.K.A.R · CUTI NI, KAU NAK CIPTA APA? · 5–31 DISEMBER 2026 |
 
 **Babak bonus (pilihan, 2 s selepas EP3):** piksel kelabu berkelip di skrin telefon yang terlungkup. Teks: *BOSAN AKAN KEMBALI…*
 
@@ -91,6 +91,8 @@ Rupa ini **tetap** dalam semua babak. Tujuh ejen ikut PNG dalam `02_Watak/`.
 - **EP2:** dram aksi 120 BPM untuk P11–P14, terhenti mati pada P15. Sunyi penuh pada P16.
 - **EP3:** sunyi + nafas (P17–P18), kemudian bangkit orkestra-elektronik (P19–P22), hangat dan lembut (P23–P24).
 - **Sari kata:** fon tebal huruf besar; putih untuk hero, kuning untuk BOSAN. Wajib dibakar ke dalam video.
+- **Suara:** semua dialog dan VO dijana dengan ElevenLabs (satu suara tetap untuk setiap watak: PIXEL, MINDA, Haikal, Ibu, BOSAN, VO penutup).
+- **Muzik:** skor dan SFX dijana dengan kod (tiada lagu luar).
 
 ## Caption post (tempat letak info jualan)
 
@@ -101,6 +103,6 @@ Rupa ini **tetap** dalam semua babak. Tujuh ejen ikut PNG dalam `02_Watak/`.
 ## Senarai semak fakta
 
 - [ ] Tarikh 5–31 Disember 2026
-- [ ] WhatsApp 012-860 9211 dan 011-2851 1241
-- [ ] Tiada harga atau QR dalam video (hanya di caption)
+- [ ] Tiada harga, QR atau nombor telefon dalam video (semua di caption)
+- [ ] Caption: WhatsApp 012-860 9211 dan 011-2851 1241
 - [ ] Tiada "slot terhad"
