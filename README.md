@@ -4,13 +4,17 @@ Aset, storyboard dan rujukan untuk video animasi promosi **P.A.K.A.R (Program As
 
 ## Dokumen utama
 
-| Dokumen | Pautan |
-| --- | --- |
-| Skrip animasi (storyline AIDA) | https://claude.ai/artifact/BAMtsy74fp16nx2yDpcSVW |
-| PRD video animasi | https://claude.ai/artifact/39SF7VZCynPN8tJitLWW1C |
-| Storyboard (60 s, 9:16) | [`storyboard/Storyboard_PAKAR_60s.pdf`](storyboard/Storyboard_PAKAR_60s.pdf) |
-| Skrip aksi: Serangan Virus BOSAN | https://claude.ai/artifact/3k4sAhAwDtpEMyyAgd7VrL |
-| Storyboard aksi (60 s, 9:16) | [`storyboard_aksi/Storyboard_Aksi_BOSAN_60s.pdf`](storyboard_aksi/Storyboard_Aksi_BOSAN_60s.pdf) |
+| Dokumen | Dalam repo | Versi dalam talian |
+| --- | --- | --- |
+| Skrip animasi (storyline AIDA) | [`docs/01_Skrip_Animasi_AIDA.md`](docs/01_Skrip_Animasi_AIDA.md) | https://claude.ai/artifact/BAMtsy74fp16nx2yDpcSVW |
+| PRD video animasi | [`docs/02_PRD_Video_Animasi.md`](docs/02_PRD_Video_Animasi.md) | https://claude.ai/artifact/39SF7VZCynPN8tJitLWW1C |
+| Skrip aksi: Serangan Virus BOSAN | [`docs/03_Skrip_Aksi_Virus_BOSAN.md`](docs/03_Skrip_Aksi_Virus_BOSAN.md) | https://claude.ai/artifact/3k4sAhAwDtpEMyyAgd7VrL |
+| Storyboard asal (60 s, 9:16) | [`storyboard/Storyboard_PAKAR_60s.pdf`](storyboard/Storyboard_PAKAR_60s.pdf) | — |
+| Storyboard aksi (60 s, 9:16) | [`storyboard_aksi/Storyboard_Aksi_BOSAN_60s.pdf`](storyboard_aksi/Storyboard_Aksi_BOSAN_60s.pdf) | — |
+| Video rujukan TikTok + analisis | [`rujukan/video_tiktok/`](rujukan/video_tiktok/) | — |
+| Panduan pakej aset | [`docs/BACA_SAYA.txt`](docs/BACA_SAYA.txt) | — |
+
+Versi dalam talian ialah sumber utama. Jika doc dalam talian dikemas kini, salinan Markdown dalam `docs/` perlu dikemas kini juga.
 
 ## Struktur repo
 
@@ -20,6 +24,8 @@ Aset, storyboard dan rujukan untuk video animasi promosi **P.A.K.A.R (Program As
 03_Poster/           Poster utama + 6 poster modul
 04_Video_Rujukan/    Video promo sedia ada (talking head, 65 s)
 05_Rujukan_Watak/    Helaian rujukan watak berlabel
+docs/                Skrip asal, PRD, skrip aksi (Markdown) + BACA_SAYA
+rujukan/video_tiktok/ 6 video rujukan gaya + helaian frame
 storyboard/          Storyboard versi asal (PNG, PDF, panel babak/)
 storyboard_aksi/     Storyboard versi aksi Virus BOSAN (PNG, PDF, panel babak/)
 tools/               Skrip Python (Pillow) untuk menjana semula storyboard
