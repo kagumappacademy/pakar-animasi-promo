@@ -9,6 +9,8 @@ Aset, storyboard dan rujukan untuk video animasi promosi **P.A.K.A.R (Program As
 | Skrip animasi (storyline AIDA) | [`docs/01_Skrip_Animasi_AIDA.md`](docs/01_Skrip_Animasi_AIDA.md) | https://claude.ai/artifact/BAMtsy74fp16nx2yDpcSVW |
 | PRD video animasi | [`docs/02_PRD_Video_Animasi.md`](docs/02_PRD_Video_Animasi.md) | https://claude.ai/artifact/39SF7VZCynPN8tJitLWW1C |
 | Skrip aksi: Serangan Virus BOSAN | [`docs/03_Skrip_Aksi_Virus_BOSAN.md`](docs/03_Skrip_Aksi_Virus_BOSAN.md) | https://claude.ai/artifact/3k4sAhAwDtpEMyyAgd7VrL |
+| Skrip drama mini-siri "MISI CUTI" (3 × 45 s, soft-sell) | [`docs/04_Skrip_Drama_MISI_CUTI.md`](docs/04_Skrip_Drama_MISI_CUTI.md) | — |
+| Prompt ChatGPT storyboard "MISI CUTI" (27 imej) | [`docs/05_Prompt_ChatGPT_Storyboard.md`](docs/05_Prompt_ChatGPT_Storyboard.md) | — |
 | Storyboard asal (60 s, 9:16) | [`storyboard/Storyboard_PAKAR_60s.pdf`](storyboard/Storyboard_PAKAR_60s.pdf) | — |
 | Storyboard aksi (60 s, 9:16) | [`storyboard_aksi/Storyboard_Aksi_BOSAN_60s.pdf`](storyboard_aksi/Storyboard_Aksi_BOSAN_60s.pdf) | — |
 | Video rujukan TikTok + analisis | [`rujukan/video_tiktok/`](rujukan/video_tiktok/) | — |
