@@ -9,6 +9,8 @@ Aset, storyboard dan rujukan untuk video animasi promosi **P.A.K.A.R (Program As
 | Skrip animasi (storyline AIDA) | https://claude.ai/artifact/BAMtsy74fp16nx2yDpcSVW |
 | PRD video animasi | https://claude.ai/artifact/39SF7VZCynPN8tJitLWW1C |
 | Storyboard (60 s, 9:16) | [`storyboard/Storyboard_PAKAR_60s.pdf`](storyboard/Storyboard_PAKAR_60s.pdf) |
+| Skrip aksi: Serangan Virus BOSAN | https://claude.ai/artifact/3k4sAhAwDtpEMyyAgd7VrL |
+| Storyboard aksi (60 s, 9:16) | [`storyboard_aksi/Storyboard_Aksi_BOSAN_60s.pdf`](storyboard_aksi/Storyboard_Aksi_BOSAN_60s.pdf) |
 
 ## Struktur repo
 
@@ -18,8 +20,9 @@ Aset, storyboard dan rujukan untuk video animasi promosi **P.A.K.A.R (Program As
 03_Poster/           Poster utama + 6 poster modul
 04_Video_Rujukan/    Video promo sedia ada (talking head, 65 s)
 05_Rujukan_Watak/    Helaian rujukan watak berlabel
-storyboard/          Helaian storyboard (PNG), PDF satu babak satu halaman, panel babak/
-tools/storyboard.py  Skrip Python (Pillow) untuk menjana semula storyboard
+storyboard/          Storyboard versi asal (PNG, PDF, panel babak/)
+storyboard_aksi/     Storyboard versi aksi Virus BOSAN (PNG, PDF, panel babak/)
+tools/               Skrip Python (Pillow) untuk menjana semula storyboard
 ```
 
 ## Skuad Ejen P.A.K.A.R
@@ -50,6 +53,7 @@ Watak yang perlu direka baharu: **Haikal** (protagonis, kemudian Ejen PERINTIS) 
 ```bash
 pip install pillow
 python3 tools/storyboard.py . storyboard_out
+python3 tools/storyboard_aksi.py . storyboard_aksi_out
 ```
 
 ## Hubungi
