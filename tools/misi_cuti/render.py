@@ -21,12 +21,60 @@ OVER = 1.3  # imej sumber dibesarkan untuk ruang zoom/pan
 F_SUB = "/usr/share/fonts/opentype/inter/Inter-Black.otf"
 F_TITLE = "/usr/share/fonts/opentype/inter/InterDisplay-BlackItalic.otf"
 F_SMALL = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
+if not os.path.exists(F_SUB):  # Windows: Inter tiada, guna Segoe UI
+    _WF = os.path.join(os.environ.get("WINDIR", "C:/Windows"), "Fonts")
+    F_SUB = os.path.join(_WF, "seguibl.ttf")
+    F_TITLE = os.path.join(_WF, "seguibli.ttf")
+    F_SMALL = os.path.join(_WF, "segoeuib.ttf")
 WHITE, YELLOW, CYAN = (255, 255, 255), (255, 214, 0), (0, 229, 255)
 LOGO_STRIPE = [(235, 51, 51), (40, 120, 255), (60, 200, 80), (255, 205, 0)]
 
 
 def panel(n):
     return glob.glob(os.path.join(ROOT, "storyboard/MISI_CUTI/*/P%02d_*.png" % n))[0]
+
+
+def flow_clip(n):
+    p = os.path.join(ROOT, "storyboard/MISI_CUTI/klip_flow/P%02d.mp4" % n)
+    return p if os.path.exists(p) else None
+
+
+class ClipReader:
+    """Baca klip Flow bingkai demi bingkai (30 fps, 1080×1920). Audio klip diabaikan."""
+
+    def __init__(self, path):
+        self.path, self.proc, self.n, self.last = path, None, -1, None
+
+    def frame(self, tl):
+        if self.proc is None:
+            self.proc = subprocess.Popen(
+                ["ffmpeg", "-v", "error", "-i", self.path, "-an",
+                 "-vf", "fps=%d,scale=%d:%d:flags=lanczos" % (FPS, W, H),
+                 "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        idx = max(0, int(tl * FPS))
+        size = W * H * 3
+        while self.n < idx:
+            buf = self.proc.stdout.read(size)
+            if len(buf) < size:
+                break  # klip habis: kekalkan bingkai terakhir
+            self.last = np.frombuffer(buf, np.uint8).reshape(H, W, 3)
+            self.n += 1
+        return self.last.astype(np.float32)
+
+    def close(self):
+        if self.proc:
+            self.proc.stdout.close()
+            self.proc.wait()
+
+
+def clip_shake(fr, shake, rnd):
+    z = 1.04
+    cw, ch = int(W / z), int(H / z)
+    x0 = int((W - cw) / 2 + rnd.uniform(-1, 1) * shake * W * 0.012)
+    y0 = int((H - ch) / 2 + rnd.uniform(-1, 1) * shake * H * 0.008)
+    x0, y0 = int(np.clip(x0, 0, W - cw)), int(np.clip(y0, 0, H - ch))
+    crop = Image.fromarray(fr[y0:y0 + ch, x0:x0 + cw].astype(np.uint8))
+    return np.asarray(crop.resize((W, H), Image.BILINEAR)).astype(np.float32)
 
 
 def vo(name, take="a"):
@@ -377,7 +425,13 @@ def shot_frame(shot, src, t, rnd):
         shake = max(0.0, 1.0 - (t - s) / 1.5) * 1.0 + 0.15
     elif "shake_soft" in fx:
         shake = 0.25
-    fr = cam_frame(src, cam, p, shake, rnd)
+    if isinstance(src, ClipReader):
+        # klip Flow sudah ada gerakan kamera sendiri
+        fr = src.frame(t - s)
+        if shake:
+            fr = clip_shake(fr, shake, rnd)
+    else:
+        fr = cam_frame(src, cam, p, shake, rnd)
     if "desat" in fx:
         g = fr.mean(axis=2, keepdims=True)
         k = min(1.0, (t - s) / 2.0) * 0.55
@@ -428,14 +482,19 @@ def render(ep, preview=False):
     cfg = EPISODES[ep]
     out_dir = os.path.join(ROOT, "video")
     os.makedirs(out_dir, exist_ok=True)
-    out = os.path.join(out_dir, "MISI_CUTI_EP%d.mp4" % ep)
+    use_flow = all(flow_clip(sh[0]) for sh in cfg["shots"])
+    out = os.path.join(out_dir, "MISI_CUTI_EP%d%s.mp4" % (ep, "_FLOW" if use_flow else ""))
 
     print("EP%d: audio…" % ep, flush=True)
     wav = os.path.join(out_dir, "_ep%d.f32" % ep)
     build_audio(ep, cfg).tofile(wav)
 
     print("EP%d: grafik…" % ep, flush=True)
-    srcs = {sh[0]: load_panel(sh[0]) for sh in cfg["shots"]}
+    if use_flow:
+        print("EP%d: guna klip Google Flow" % ep, flush=True)
+        srcs = {sh[0]: ClipReader(flow_clip(sh[0])) for sh in cfg["shots"]}
+    else:
+        srcs = {sh[0]: load_panel(sh[0]) for sh in cfg["shots"]}
     subs = [(s, e, sub_img(tx, c)) for s, e, tx, c in cfg["subs"]]
     texts = []
     for s, e, kind, val in cfg["txt"]:
@@ -498,6 +557,9 @@ def render(ep, preview=False):
             print("  %.0fs" % t, flush=True)
     proc.stdin.close()
     proc.wait()
+    for src in srcs.values():
+        if isinstance(src, ClipReader):
+            src.close()
     os.remove(wav)
     print("siap:", out, flush=True)
 
